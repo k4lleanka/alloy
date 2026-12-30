@@ -167,6 +167,9 @@ func (c *Component) Update(args component.Arguments) error {
 
 		// When restConfig changes we need to restart all scheduled sources.
 		c.scheduler.Reset()
+	} else if c.args.JobName != newArgs.JobName || c.args.LogFormat != newArgs.LogFormat {
+		// Sources are keyed by namespace only, so reconcile would keep the ones with the old options.
+		c.scheduler.Reset()
 	}
 
 	c.args = newArgs
